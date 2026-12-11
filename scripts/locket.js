@@ -841,6 +841,59 @@ if (obj && typeof obj === "object") {
                 ]
             },
             {
+                section: "⚽ Trend bóng đá TikTok",
+                items: [
+                    {
+                        overlay_id: "caption:trend_bong_da_mo_hoi",
+                        source: "remote",
+                        caption: {
+                            background: { colors: ["#C31432", "#7B4397", "#3A1C71"] },
+                            icon: { data: "🤓", type: "emoji" },
+                            max_lines: 1,
+                            text: "Sao nói đá lấy mồ hôi thôi",
+                            text_color: "#FFFFFF",
+                            type: "static_content"
+                        }
+                    },
+                    {
+                        overlay_id: "caption:trend_bong_da_da_chinh",
+                        source: "remote",
+                        caption: {
+                            background: { colors: ["#005C97", "#363795", "#642B73"] },
+                            icon: { data: "📋", type: "emoji" },
+                            max_lines: 1,
+                            text: "Mai lên đá chính nhé em",
+                            text_color: "#FFFFFF",
+                            type: "static_content"
+                        }
+                    },
+                    {
+                        overlay_id: "caption:trend_bong_da_du_bi",
+                        source: "remote",
+                        caption: {
+                            background: { colors: ["#CB2D3E", "#EF473A", "#8E0E00"] },
+                            icon: { data: "😏", type: "emoji" },
+                            max_lines: 1,
+                            text: "Đá vậy mai dự bị e nhé",
+                            text_color: "#FFFFFF",
+                            type: "static_content"
+                        }
+                    },
+                    {
+                        overlay_id: "caption:trend_bong_da_den_hop_dong",
+                        source: "remote",
+                        caption: {
+                            background: { colors: ["#134E5E", "#1D976C", "#0F2027"] },
+                            icon: { data: "🙏", type: "emoji" },
+                            max_lines: 1,
+                            text: "Đá vậy đền hợp đồng nhé em",
+                            text_color: "#FFFFFF",
+                            type: "static_content"
+                        }
+                    }
+                ]
+            },
+            {
                 section: "🎨 Độc lạ",
                 items: [
                     {
