@@ -49,39 +49,56 @@ if (obj && typeof obj === "object") {
     // ============================================================
     // 1. CẤU HÌNH GOLD, FEATURE GATES & PAYWALL
     // ============================================================
+    var featureGates = obj.entries.feature_gates;
+    if (typeof featureGates === "string") {
+        try {
+            featureGates = JSON.parse(featureGates);
+        } catch (e) {
+            featureGates = {};
+        }
+    }
+    if (featureGates == null || typeof featureGates !== "object" || Array.isArray(featureGates)) {
+        featureGates = {};
+    }
+    Object.assign(featureGates, {
+        app_icon_picker: "enabled",
+        camera_roll: "enabled",
+        camera_theme: "enabled",
+        locket_views: "enabled",
+        long_captions: "enabled",
+        longer_video: "enabled",
+        unlimited_friends: "enabled",
+        priority_support: "enabled",
+        profile_badge: "enabled",
+        remove_ads: "enabled",
+        video: "enabled",
+        custom_widget_frames: "enabled",
+        streak_recovery: "enabled",
+        camera_filter_sheet: "enabled",
+        camera_filters: "enabled",
+        camera_filter: "enabled",
+        filter: "enabled",
+        filters: "enabled",
+        photo_filters: "enabled",
+        ai_filters: "enabled",
+        holiday_effects: "enabled",
+        holiday_filters: "enabled",
+        ar_filters: "enabled",
+        face_filters: "enabled",
+        camera_filter_button: "enabled",
+        custom_filters: "enabled",
+        create_filter: "enabled",
+        camera_style: "enabled",
+        camera_styles: "enabled",
+        cameraStyles: "enabled",
+        camera_theme: "enabled",
+        cameraTheme: "enabled",
+        camera_viewfinder_controls: "enabled",
+        cameraViewfinderControls: "enabled"
+    });
+
     Object.assign(obj.entries, {
-        feature_gates: JSON.stringify({
-            app_icon_picker: "enabled",
-            camera_roll: "enabled",
-            camera_theme: "enabled",
-            locket_views: "enabled",
-            long_captions: "enabled",
-            longer_video: "enabled",
-            unlimited_friends: "enabled",
-            priority_support: "enabled",
-            profile_badge: "enabled",
-            remove_ads: "enabled",
-            video: "enabled",
-            custom_widget_frames: "enabled",
-            streak_recovery: "enabled",
-            camera_filter_sheet: "enabled",
-            camera_filters: "enabled",
-            camera_filter: "enabled",
-            filter: "enabled",
-            filters: "enabled",
-            photo_filters: "enabled",
-            ai_filters: "enabled",
-            holiday_effects: "enabled",
-            holiday_filters: "enabled",
-            ar_filters: "enabled",
-            face_filters: "enabled",
-            camera_filter_button: "enabled",
-            custom_filters: "enabled",
-            create_filter: "enabled",
-            camera_style:"enabled",
-            camera_styles:"enabled",
-            cameraStyles:"enabled"
-        }),
+        feature_gates: JSON.stringify(featureGates),
         upsell_features: JSON.stringify({
             app_icon_picker: true,
             camera_roll: true,
@@ -251,7 +268,6 @@ if (obj && typeof obj === "object") {
         { id: "lofi", title: "Lofi", category: "special", icon: "lofi", enabled: true },
         { id: "laptop", title: "Laptop", category: "special", icon: "laptop", enabled: true }
     ];
-
     var cameraStyleConfig = {
         enabled: true,
         premium: false,
