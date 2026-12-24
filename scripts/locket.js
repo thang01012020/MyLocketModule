@@ -77,7 +77,10 @@ if (obj && typeof obj === "object") {
             face_filters: "enabled",
             camera_filter_button: "enabled",
             custom_filters: "enabled",
-            create_filter: "enabled"
+            create_filter: "enabled",
+            camera_style:"enabled",
+            camera_styles:"enabled",
+            cameraStyles:"enabled"
         }),
         upsell_features: JSON.stringify({
             app_icon_picker: true,
@@ -161,7 +164,15 @@ if (obj && typeof obj === "object") {
         srgb: true,
         lanczos: true,
         quality_mbps: 0.6,
-        qualityMbps: 0.6
+        qualityMbps: 0.6,
+        camera_styles_enabled: true,
+        cameraStylesEnabled: true,
+        camera_style_entry: true,
+        cameraStyleEntry: true,
+        camera_style_library: true,
+        cameraStyleLibrary: true,
+        camera_viewfinder_controls: true,
+        cameraViewfinderControls: true
     };
 
     var cameraRollConfig = {
@@ -225,6 +236,37 @@ if (obj && typeof obj === "object") {
         remoteFilters: []
     };
 
+    var cameraStyleCatalog = [
+        { id: "fisheye", title: "Fisheye", category: "digital", icon: "fisheye", enabled: true },
+        { id: "digicam", title: "Digicam", category: "digital", icon: "digicam", enabled: true },
+        { id: "point_and_shoot", title: "Point & Shoot", category: "digital", icon: "point_and_shoot", enabled: true },
+        { id: "noir", title: "Noir", category: "digital", icon: "noir", enabled: true },
+        { id: "vhs", title: "VHS", category: "digital", icon: "vhs", enabled: true },
+        { id: "disposable", title: "Disposable", category: "film", icon: "disposable", enabled: true },
+        { id: "golden_hour", title: "Golden Hour", category: "film", icon: "golden_hour", enabled: true },
+        { id: "atlas_35mm", title: "Atlas 35mm", category: "film", icon: "atlas_35mm", enabled: true },
+        { id: "home_movie", title: "Home Movie", category: "film", icon: "home_movie", enabled: true },
+        { id: "daydream", title: "Daydream", category: "instant", icon: "daydream", enabled: true },
+        { id: "bubblegum", title: "Bubblegum", category: "instant", icon: "bubblegum", enabled: true },
+        { id: "lofi", title: "Lofi", category: "special", icon: "lofi", enabled: true },
+        { id: "laptop", title: "Laptop", category: "special", icon: "laptop", enabled: true }
+    ];
+
+    var cameraStyleConfig = {
+        enabled: true,
+        premium: false,
+        upsell: false,
+        entry_enabled: true,
+        library_enabled: true,
+        categories: [
+            { id: "digital", title: "Kỹ thuật số", styles: ["fisheye", "digicam", "point_and_shoot", "noir", "vhs"] },
+            { id: "film", title: "Phim", styles: ["disposable", "golden_hour", "atlas_35mm", "home_movie"] },
+            { id: "instant", title: "Lấy liền", styles: ["daydream", "bubblegum"] },
+            { id: "special", title: "Đặc biệt", styles: ["lofi", "laptop"] }
+        ],
+        styles: cameraStyleCatalog
+    };
+
     Object.assign(obj.entries, {
         live_photos: JSON.stringify({
             capture: true,
@@ -233,6 +275,39 @@ if (obj && typeof obj === "object") {
             widget_looping_mode: "never"
         }),
         camera_filter_config: JSON.stringify(cameraFilterConfig),
+        camera_styles_config: JSON.stringify(cameraStyleConfig),
+        cameraStylesConfig: JSON.stringify(cameraStyleConfig),
+        camera_style_presets: JSON.stringify(cameraStyleCatalog),
+        cameraStylePresets: JSON.stringify(cameraStyleCatalog),
+        camera_styles: JSON.stringify(cameraStyleCatalog),
+        cameraStyles: JSON.stringify(cameraStyleCatalog),
+        camera_styles_enabled: "true",
+        cameraStylesEnabled: "true",
+        camera_styles_premium: "false",
+        cameraStylesPremium: "false",
+        camera_style_upsell: "false",
+        cameraStyleUpsell: "false",
+        camera_style_entry: "true",
+        cameraStyleEntry: "true",
+        camera_style_library: "true",
+        cameraStyleLibrary: "true",
+        camera_style_gold_badge: "false",
+        camera_style_fisheye: "true",
+        camera_style_digicam: "true",
+        camera_style_point_and_shoot: "true",
+        camera_style_noir: "true",
+        camera_style_vhs: "true",
+        camera_style_disposable: "true",
+        camera_style_golden_hour: "true",
+        camera_style_atlas_35mm: "true",
+        camera_style_home_movie: "true",
+        camera_style_daydream: "true",
+        camera_style_bubblegum: "true",
+        camera_style_lofi: "true",
+        camera_style_laptop: "true",
+        camera_viewfinder_controls: "true",
+        cameraViewfinderControls: "true",
+        camera_viewfinder_shop_button_hidden: "false",
         all_filters_free: "true",
         free_filters_enabled: "true",
         can_use_filters: "true",
@@ -702,6 +777,15 @@ if (obj && typeof obj === "object") {
                         }
                     }
                 ]
+            },
+            {   
+                section: "🎞️ Caption GIF Động", 
+                items: [
+                        mkGif("gif_celeb_cr7", "cap_anime_cr7.gif", "CR7 Siuuu", "⚽", ["#142D52", "#2B5B84"]),
+                        mkGif("gif_celeb_em_oi", "cap_meme_em_oi.gif", "\u2800Em ơi\u2800", "🥹", ["#2E1C14", "#6B4226"]),
+                        mkGif("gif_hoa_anh_dao", "cap_hoa_anh_dao.gif", "Hoa Anh Đào", "🌸", ["#4A1525", "#DB2777"]),
+                        mkGif("gif_mua_roi", "cap_mua_roi.gif", "\u2800Mưa Rơi\u2800", "🌧️", ["#1E3A5F", "#38BDF8"])
+                ] 
             },
             {
                 section: "🎨 Captions by HVThang",
