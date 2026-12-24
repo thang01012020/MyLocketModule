@@ -703,15 +703,6 @@ if (obj && typeof obj === "object") {
                     }
                 ]
             },
-            {   
-                section: "🎞️ Caption GIF Động", 
-                items: [
-                        mkGif("gif_celeb_cr7", "cap_anime_cr7.gif", "CR7 Siuuu", "⚽", ["#142D52", "#2B5B84"]),
-                        mkGif("gif_celeb_em_oi", "cap_meme_em_oi.gif", "\u2800Em ơi\u2800", "🥹", ["#2E1C14", "#6B4226"]),
-                        mkGif("gif_hoa_anh_dao", "cap_hoa_anh_dao.gif", "Hoa Anh Đào", "🌸", ["#4A1525", "#DB2777"]),
-                        mkGif("gif_mua_roi", "cap_mua_roi.gif", "\u2800Mưa Rơi\u2800", "🌧️", ["#1E3A5F", "#38BDF8"])
-                ] 
-            },
             {
                 section: "🎨 Captions by HVThang",
                 items: [
