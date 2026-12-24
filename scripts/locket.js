@@ -49,56 +49,36 @@ if (obj && typeof obj === "object") {
     // ============================================================
     // 1. CẤU HÌNH GOLD, FEATURE GATES & PAYWALL
     // ============================================================
-    var featureGates = obj.entries.feature_gates;
-    if (typeof featureGates === "string") {
-        try {
-            featureGates = JSON.parse(featureGates);
-        } catch (e) {
-            featureGates = {};
-        }
-    }
-    if (featureGates == null || typeof featureGates !== "object" || Array.isArray(featureGates)) {
-        featureGates = {};
-    }
-    Object.assign(featureGates, {
-        app_icon_picker: "enabled",
-        camera_roll: "enabled",
-        camera_theme: "enabled",
-        locket_views: "enabled",
-        long_captions: "enabled",
-        longer_video: "enabled",
-        unlimited_friends: "enabled",
-        priority_support: "enabled",
-        profile_badge: "enabled",
-        remove_ads: "enabled",
-        video: "enabled",
-        custom_widget_frames: "enabled",
-        streak_recovery: "enabled",
-        camera_filter_sheet: "enabled",
-        camera_filters: "enabled",
-        camera_filter: "enabled",
-        filter: "enabled",
-        filters: "enabled",
-        photo_filters: "enabled",
-        ai_filters: "enabled",
-        holiday_effects: "enabled",
-        holiday_filters: "enabled",
-        ar_filters: "enabled",
-        face_filters: "enabled",
-        camera_filter_button: "enabled",
-        custom_filters: "enabled",
-        create_filter: "enabled",
-        camera_style: "enabled",
-        camera_styles: "enabled",
-        cameraStyles: "enabled",
-        camera_theme: "enabled",
-        cameraTheme: "enabled",
-        camera_viewfinder_controls: "enabled",
-        cameraViewfinderControls: "enabled"
-    });
-
     Object.assign(obj.entries, {
-        feature_gates: JSON.stringify(featureGates),
+        feature_gates: JSON.stringify({
+            app_icon_picker: "enabled",
+            camera_roll: "enabled",
+            camera_theme: "enabled",
+            locket_views: "enabled",
+            long_captions: "enabled",
+            longer_video: "enabled",
+            unlimited_friends: "enabled",
+            priority_support: "enabled",
+            profile_badge: "enabled",
+            remove_ads: "enabled",
+            video: "enabled",
+            custom_widget_frames: "enabled",
+            streak_recovery: "enabled",
+            camera_filter_sheet: "enabled",
+            camera_filters: "enabled",
+            camera_filter: "enabled",
+            filter: "enabled",
+            filters: "enabled",
+            photo_filters: "enabled",
+            ai_filters: "enabled",
+            holiday_effects: "enabled",
+            holiday_filters: "enabled",
+            ar_filters: "enabled",
+            face_filters: "enabled",
+            camera_filter_button: "enabled",
+            custom_filters: "enabled",
+            create_filter: "enabled"
+        }),
         upsell_features: JSON.stringify({
             app_icon_picker: true,
             camera_roll: true,
@@ -181,15 +161,7 @@ if (obj && typeof obj === "object") {
         srgb: true,
         lanczos: true,
         quality_mbps: 0.6,
-        qualityMbps: 0.6,
-        camera_styles_enabled: true,
-        cameraStylesEnabled: true,
-        camera_style_entry: true,
-        cameraStyleEntry: true,
-        camera_style_library: true,
-        cameraStyleLibrary: true,
-        camera_viewfinder_controls: true,
-        cameraViewfinderControls: true
+        qualityMbps: 0.6
     };
 
     var cameraRollConfig = {
@@ -253,36 +225,6 @@ if (obj && typeof obj === "object") {
         remoteFilters: []
     };
 
-    var cameraStyleCatalog = [
-        { id: "fisheye", title: "Fisheye", category: "digital", icon: "fisheye", enabled: true },
-        { id: "digicam", title: "Digicam", category: "digital", icon: "digicam", enabled: true },
-        { id: "point_and_shoot", title: "Point & Shoot", category: "digital", icon: "point_and_shoot", enabled: true },
-        { id: "noir", title: "Noir", category: "digital", icon: "noir", enabled: true },
-        { id: "vhs", title: "VHS", category: "digital", icon: "vhs", enabled: true },
-        { id: "disposable", title: "Disposable", category: "film", icon: "disposable", enabled: true },
-        { id: "golden_hour", title: "Golden Hour", category: "film", icon: "golden_hour", enabled: true },
-        { id: "atlas_35mm", title: "Atlas 35mm", category: "film", icon: "atlas_35mm", enabled: true },
-        { id: "home_movie", title: "Home Movie", category: "film", icon: "home_movie", enabled: true },
-        { id: "daydream", title: "Daydream", category: "instant", icon: "daydream", enabled: true },
-        { id: "bubblegum", title: "Bubblegum", category: "instant", icon: "bubblegum", enabled: true },
-        { id: "lofi", title: "Lofi", category: "special", icon: "lofi", enabled: true },
-        { id: "laptop", title: "Laptop", category: "special", icon: "laptop", enabled: true }
-    ];
-    var cameraStyleConfig = {
-        enabled: true,
-        premium: false,
-        upsell: false,
-        entry_enabled: true,
-        library_enabled: true,
-        categories: [
-            { id: "digital", title: "Kỹ thuật số", styles: ["fisheye", "digicam", "point_and_shoot", "noir", "vhs"] },
-            { id: "film", title: "Phim", styles: ["disposable", "golden_hour", "atlas_35mm", "home_movie"] },
-            { id: "instant", title: "Lấy liền", styles: ["daydream", "bubblegum"] },
-            { id: "special", title: "Đặc biệt", styles: ["lofi", "laptop"] }
-        ],
-        styles: cameraStyleCatalog
-    };
-
     Object.assign(obj.entries, {
         live_photos: JSON.stringify({
             capture: true,
@@ -291,39 +233,6 @@ if (obj && typeof obj === "object") {
             widget_looping_mode: "never"
         }),
         camera_filter_config: JSON.stringify(cameraFilterConfig),
-        camera_styles_config: JSON.stringify(cameraStyleConfig),
-        cameraStylesConfig: JSON.stringify(cameraStyleConfig),
-        camera_style_presets: JSON.stringify(cameraStyleCatalog),
-        cameraStylePresets: JSON.stringify(cameraStyleCatalog),
-        camera_styles: JSON.stringify(cameraStyleCatalog),
-        cameraStyles: JSON.stringify(cameraStyleCatalog),
-        camera_styles_enabled: "true",
-        cameraStylesEnabled: "true",
-        camera_styles_premium: "false",
-        cameraStylesPremium: "false",
-        camera_style_upsell: "false",
-        cameraStyleUpsell: "false",
-        camera_style_entry: "true",
-        cameraStyleEntry: "true",
-        camera_style_library: "true",
-        cameraStyleLibrary: "true",
-        camera_style_gold_badge: "false",
-        camera_style_fisheye: "true",
-        camera_style_digicam: "true",
-        camera_style_point_and_shoot: "true",
-        camera_style_noir: "true",
-        camera_style_vhs: "true",
-        camera_style_disposable: "true",
-        camera_style_golden_hour: "true",
-        camera_style_atlas_35mm: "true",
-        camera_style_home_movie: "true",
-        camera_style_daydream: "true",
-        camera_style_bubblegum: "true",
-        camera_style_lofi: "true",
-        camera_style_laptop: "true",
-        camera_viewfinder_controls: "true",
-        cameraViewfinderControls: "true",
-        camera_viewfinder_shop_button_hidden: "false",
         all_filters_free: "true",
         free_filters_enabled: "true",
         can_use_filters: "true",
